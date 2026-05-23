@@ -870,7 +870,7 @@ body {
   font-family: var(--f-display);
   font-size: 16px;
   letter-spacing: 0.03em;
-  color: var(--cream);
+  color: var(--gold);
   font-weight: 500;
   margin: 0;
 }
@@ -969,10 +969,10 @@ body {
   padding: 10px 0;
   border-bottom: 1px dashed rgba(212,175,106,0.10);
   font-size: 14px;
-  color: var(--cream);
+  color: var(--gold);
 }
 .bev-card li:last-child { border-bottom: 0; }
-.bev-card li span:first-child { font-weight: 400; }
+.bev-card li span:first-child { font-weight: 500; color: var(--gold); }
 .bev-card li span.dim { color: var(--cream-soft); font-family: var(--f-script); font-style: italic; }
 
 .bev-row {
@@ -984,13 +984,13 @@ body {
 .bev-chip {
   font-size: 12px;
   padding: 6px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  color: var(--cream-soft);
+  color: var(--gold);
   letter-spacing: 0.04em;
   transition: all 300ms var(--ease);
 }
-.bev-chip:hover { border-color: var(--gold); color: var(--gold); }
+.bev-chip:hover { border-color: var(--gold); color: var(--gold-bright); background: rgba(212,175,106,0.06); }
 
 /* —— Visit —— */
 .visit-grid {

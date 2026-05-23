@@ -44,9 +44,25 @@ function useReveal() {
         }
       }
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.reveal:not(.is-in)').forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  });
+
+    const observeAll = (root) => {
+      const target = root && root.nodeType === 1 ? root : document;
+      if (target !== document && target.matches && target.matches('.reveal:not(.is-in)')) io.observe(target);
+      if (target.querySelectorAll) target.querySelectorAll('.reveal:not(.is-in)').forEach((el) => io.observe(el));
+    };
+
+    observeAll(document);
+
+    // Reveal content that React mounts later (e.g. menu items after the API resolves).
+    const mo = new MutationObserver((muts) => {
+      for (const m of muts) {
+        m.addedNodes.forEach((n) => observeAll(n));
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    return () => { io.disconnect(); mo.disconnect(); };
+  }, []);
 }
 
 /* ─── Decorative ornament ─── */
@@ -615,7 +631,7 @@ function Menu() {
                   {c.items.map((p, i) => (
                     <div className="platter reveal" key={i}>
                       <span className="platter__num">Platter {p.n}</span>
-                      <h3 style={{ fontFamily: 'var(--f-display)', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--cream)', margin: '4px 0 0', fontSize: 18, fontWeight: 500 }}>{p.title}</h3>
+                      <h3 style={{ fontFamily: 'var(--f-display)', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--gold)', margin: '4px 0 0', fontSize: 18, fontWeight: 500 }}>{p.title}</h3>
                       <div className="platter__price">{formatPrice(p.price)}</div>
                       <p className="platter__contents">{p.contents}</p>
                     </div>
