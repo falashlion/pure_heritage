@@ -1,0 +1,12 @@
+node_modules/
+.vercel/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+
+# Local mutable DB — regenerated from api/_lib/seed-data.js on every build (npm run vercel-build).
+# Mutations made through the admin UI live here; we don't want them in git.
+data/db.json
+data/db.json.tmp.*

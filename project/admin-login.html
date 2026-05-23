@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Staff Sign-In · Pure Heritage</title>
+  <link rel="icon" href="assets/pure-heritage-logo.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { background: var(--bg); }
+    .login-stage {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      position: relative;
+    }
+    .login-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(14, 11, 8, 0.78);
+      backdrop-filter: blur(18px) saturate(1.1);
+      -webkit-backdrop-filter: blur(18px) saturate(1.1);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 56px 44px 44px;
+      text-align: center;
+      box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7), 0 0 0 1px var(--line);
+      animation: rise 700ms var(--ease);
+    }
+    @media (max-width: 520px) {
+      .login-card { padding: 44px 26px 32px; }
+    }
+    .login-card__logo {
+      display: block;
+      height: 120px;
+      width: auto;
+      max-width: 260px;
+      margin: 0 auto 20px;
+      object-fit: contain;
+    }
+    .login-card__eyebrow {
+      display: inline-block;
+      font-family: var(--f-body);
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-size: 10px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .login-card__eyebrow::before, .login-card__eyebrow::after {
+      content: ''; display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--gold); vertical-align: middle; margin: 0 10px;
+    }
+    .login-card__title {
+      font-family: var(--f-display);
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 8px 0 8px;
+      font-weight: 500;
+    }
+    .login-card__sub {
+      font-family: var(--f-script);
+      font-style: italic;
+      color: var(--cream-soft);
+      font-size: 15px;
+      margin: 0 0 32px;
+    }
+    .login-form { display: grid; gap: 16px; text-align: left; }
+    .login-field { display: block; }
+    .login-field__label {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream-soft);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .login-field__input {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--cream);
+      padding: 10px 0;
+      font-family: var(--f-body);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 240ms var(--ease);
+    }
+    .login-field__input:focus { border-bottom-color: var(--gold); }
+    .login-field__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--cream-soft);
+      letter-spacing: 0.1em;
+    }
+    .login-field__row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .login-field__row input[type="checkbox"] {
+      accent-color: var(--gold);
+      width: 14px; height: 14px;
+    }
+    .login-field__row a {
+      color: var(--cream-soft);
+      text-decoration: none;
+      transition: color 240ms var(--ease);
+    }
+    .login-field__row a:hover { color: var(--gold); }
+    .login-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 16px 24px;
+      background: var(--gold);
+      color: var(--bg);
+      border: 0;
+      border-radius: 2px;
+      font-family: var(--f-body);
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 240ms var(--ease);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-gold);
+    }
+    .login-btn:hover:not(:disabled) { background: var(--gold-bright); transform: translateY(-1px); }
+    .login-btn:disabled { opacity: 0.6; cursor: progress; }
+    .login-back {
+      display: inline-block;
+      margin-top: 26px;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--cream-soft);
+      text-decoration: none;
+      transition: color 240ms var(--ease);
+    }
+    .login-back:hover { color: var(--gold); }
+    .login-hint {
+      margin-top: 22px;
+      font-size: 11px;
+      color: var(--muted, #8a7e63);
+      letter-spacing: 0.06em;
+      padding: 10px 14px;
+      border: 1px dashed var(--line);
+      border-radius: 2px;
+      text-align: left;
+      line-height: 1.5;
+    }
+    .login-hint b { color: var(--gold); font-weight: 500; }
+    .login-error {
+      margin: 0 0 14px;
+      padding: 10px 14px;
+      background: rgba(198, 74, 74, 0.10);
+      border: 1px solid rgba(198, 74, 74, 0.4);
+      color: #e88c8c;
+      font-size: 13px;
+      border-radius: 2px;
+      text-align: left;
+    }
+    .bg-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="backgrounds.jsx"></script>
+
+  <script type="text/babel">
+    function Login() {
+      const [email, setEmail] = React.useState('');
+      const [password, setPassword] = React.useState('');
+      const [remember, setRemember] = React.useState(true);
+      const [busy, setBusy] = React.useState(false);
+      const [err, setErr] = React.useState('');
+
+      // Already signed in? Verify with the server, then skip straight through.
+      React.useEffect(() => {
+        let cancelled = false;
+        (async () => {
+          try {
+            const r = await fetch('/api/auth/me', { credentials: 'same-origin' });
+            if (!r.ok) return;
+            const data = await r.json();
+            if (cancelled || !data.ok) return;
+            try {
+              const session = JSON.stringify({ ...data.user, at: Date.now() });
+              (localStorage.getItem('ph_auth') ? localStorage : sessionStorage).setItem('ph_auth', session);
+            } catch {}
+            window.location.replace('admin.html');
+          } catch {}
+        })();
+        return () => { cancelled = true; };
+      }, []);
+
+      const submit = async (e) => {
+        e.preventDefault();
+        setErr('');
+        if (!email || !password) {
+          setErr('Please fill in both fields.');
+          return;
+        }
+        if (password.length < 4) {
+          setErr('Password is too short.');
+          return;
+        }
+        setBusy(true);
+        try {
+          const r = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ email, password, remember }),
+          });
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok || !data.ok) {
+            setBusy(false);
+            setErr(data.error || 'Sign-in failed. Please try again.');
+            return;
+          }
+          try {
+            const session = JSON.stringify({ ...data.user, at: Date.now() });
+            (remember ? localStorage : sessionStorage).setItem('ph_auth', session);
+          } catch {}
+          window.location.replace('admin.html');
+        } catch {
+          setBusy(false);
+          setErr('Network error. Please check your connection.');
+        }
+      };
+
+      return (
+        <>
+          <div className="bg-stage" aria-hidden="true">
+            <SparklesBg density={120} />
+            <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 30%, rgba(7,6,10,0.7) 75%, rgba(7,6,10,0.95) 100%)' }} />
+          </div>
+
+          <div className="login-stage">
+            <div className="login-card">
+              <a href="index.html"><img className="login-card__logo" src="assets/pure-heritage-logo.jpg" alt="Pure Heritage" /></a>
+              <div className="login-card__eyebrow">Staff Portal</div>
+              <h1 className="login-card__title">Sign In</h1>
+              <p className="login-card__sub">Welcome back. Tonight's service awaits.</p>
+
+              {err ? <div className="login-error">{err}</div> : null}
+
+              <form className="login-form" onSubmit={submit}>
+                <label className="login-field">
+                  <span className="login-field__label">Email</span>
+                  <input
+                    className="login-field__input"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="aicha@pureheritage.cm"
+                    autoComplete="email"
+                    autoFocus
+                  />
+                </label>
+
+                <label className="login-field">
+                  <span className="login-field__label">Password</span>
+                  <input
+                    className="login-field__input"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    autoComplete="current-password"
+                  />
+                </label>
+
+                <div className="login-field__row">
+                  <label>
+                    <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+                    Remember me
+                  </label>
+                  <a href="#" onClick={(e) => { e.preventDefault(); alert('Contact your manager to reset.'); }}>Forgot password?</a>
+                </div>
+
+                <button className="login-btn" type="submit" disabled={busy}>
+                  {busy ? 'Signing in…' : <>Sign In <span style={{ fontSize: 14 }}>→</span></>}
+                </button>
+              </form>
+
+              <div className="login-hint">
+                <b>Staff access only.</b> Use the credentials provided by your manager. Trouble signing in? Contact the back office.
+              </div>
+
+              <a className="login-back" href="index.html">← Back to the site</a>
+            </div>
+          </div>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<Login />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "pure-heritage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pure Heritage — restaurant & lounge site, static frontend + Vercel serverless auth.",
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "dev:vercel": "vercel dev",
+    "deploy": "vercel deploy --prod",
+    "hash": "node scripts/hash-password.js",
+    "secret": "node -e \"console.log(require('crypto').randomBytes(48).toString('base64url'))\"",
+    "seed": "node scripts/seed.js",
+    "seed:reset": "node scripts/seed.js --force",
+    "build": "node scripts/seed.js --if-empty",
+    "vercel-build": "node scripts/seed.js --if-empty",
+    "test:e2e": "node tests/e2e.js"
+  },
+  "dependencies": {
+    "@vercel/postgres": "^0.10.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "vercel": "^39.1.3"
+  }
+}
